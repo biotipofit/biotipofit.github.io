@@ -104,22 +104,19 @@ section{padding:72px 0}
 .opt input{position:absolute;opacity:0}
 .opt span{display:block;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
 .opt span small{display:block;font-weight:400;color:var(--onm);margin-top:2px}
-.bodies .opt{display:flex}.bodies .opt span{flex:1;display:flex;flex-direction:column;text-align:center;padding:0 0 14px;overflow:hidden}
+.bodies{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1000px;padding-top:44px}
+.bodies .opt{display:flex;position:relative}
+.bodies .opt:hover,.bodies .opt:has(input:checked){z-index:2}
+.bodies .opt span{--rx:0deg;--ry:0deg;flex:1;display:flex;flex-direction:column;text-align:center;padding:0 0 14px;overflow:visible;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s;box-shadow:0 10px 24px #0006}
 .bodies .opt span small{padding:0 10px}
-.fig{display:grid;place-items:end center;aspect-ratio:8/15;width:100%;margin:0 0 12px;background:#ffffff08;overflow:hidden}
-.fig img{width:100%;height:100%;object-fit:cover;object-position:center}
-.fig svg{height:88%;width:auto;display:block}
-.bodies{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1000px}
-.bodies .opt span{--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease,border-color .25s;box-shadow:0 10px 24px #0006}
-.bodies .opt:hover span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);box-shadow:0 22px 40px #000a}
-.bodies .opt input:checked+span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.03);box-shadow:0 0 0 2px var(--lime),0 0 34px #8fdc1e66,0 24px 44px #000a}
-.bodies .fig img{transition:transform .4s ease}
-.bodies .opt:hover .fig img,.bodies .opt input:checked+span .fig img{transform:scale(1.05)}
-.bodies .opt:not(:has(input:checked)) .fig img{filter:saturate(.85) brightness(.9)}
-.bodies:not(:has(input:checked)) .fig img{filter:none}
-@media(prefers-reduced-motion:reduce){.bodies .opt span,.bodies .opt:hover span,.bodies .opt input:checked+span{transform:none}}
-@media(max-width:600px){.bodies{gap:8px}.bodies .opt span{font-size:14px}.bodies small{font-size:12px}}
-.fig svg{height:100%;width:auto;display:block;margin:auto}
+.bodies .opt:hover span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);box-shadow:0 22px 40px #000a}
+.bodies .opt input:checked+span{box-shadow:0 0 0 2px var(--lime),0 0 34px #8fdc1e55,0 24px 44px #000a}
+.fig{position:relative;display:block;aspect-ratio:8/13;width:100%;margin:0 0 30px;border-radius:12px 12px 0 0;background:radial-gradient(ellipse at 50% 35%,#3b403a 0%,#232723 60%,#1a1d1a 100%)}
+.fig img{position:absolute;left:50%;bottom:5%;height:88%;width:auto;max-width:none;transform:translateX(-50%) translateZ(0);transform-origin:50% 55%;transition:transform .45s cubic-bezier(.2,.8,.2,1.15),filter .3s;filter:drop-shadow(0 10px 14px #000a) brightness(.92)}
+.bodies .opt:hover .fig img,.bodies .opt input:checked+span .fig img{transform:translateX(-50%) scale(1.3) translateZ(40px);filter:drop-shadow(0 22px 24px #000c) brightness(1.03)}
+.fig svg{position:absolute;inset:6% 0 0;height:90%;width:100%;display:block}
+@media(prefers-reduced-motion:reduce){.bodies .opt span,.bodies .opt:hover span{transform:none}.bodies .opt:hover .fig img,.bodies .opt input:checked+span .fig img{transform:translateX(-50%)}}
+@media(max-width:600px){.bodies{gap:8px}.bodies .opt span{font-size:14px}.bodies small{font-size:12px}.bodies .opt:hover .fig img,.bodies .opt input:checked+span .fig img{transform:translateX(-50%) scale(1.22)}}
 .fig .b{fill:#5d7a45;transition:fill .2s}.fig .l{stroke:#5d7a45;transition:stroke .2s}
 .opt input:checked+span .b{fill:var(--lime)}.opt input:checked+span .l{stroke:var(--lime)}
 .opt:hover .b{fill:#7fb83a}.opt:hover .l{stroke:#7fb83a}
@@ -522,7 +519,7 @@ function fig(sexo,t){
   const hair=f?`<path class="b" d="M${c-14},22 Q${c-15},4 ${c},5 Q${c+15},4 ${c+14},22 Q${c+16},40 ${c+8},44 L${c-8},44 Q${c-16},40 ${c-14},22 Z" opacity=".55"/>`:'';
   return `<svg viewBox="0 0 120 220" aria-hidden="true">${hair}<circle class="b" cx="${c}" cy="22" r="13"/><rect class="b" x="${c-5}" y="32" width="10" height="12" rx="3"/><path class="b" d="${torso}"/><path class="b" d="${leg(-1)}"/><path class="b" d="${leg(1)}"/><path class="l" d="${arm(-1)}" fill="none" stroke-width="${a}" stroke-linecap="round"/><path class="l" d="${arm(1)}" fill="none" stroke-width="${a}" stroke-linecap="round"/></svg>`;
 }
-/* Fotos: coloque img/biotipo/m-ecto.webp ... f-endo.webp (m = masculino, f = feminino).
+/* Fotos recortadas (fundo transparente): img/biotipo/m-ecto-recorte.webp ... f-endo-recorte.webp (m = masculino, f = feminino).
    Se a foto nao existir, aparece a silhueta desenhada. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $$('.bodies .opt').forEach(o=>{const s=o.querySelector('span');
@@ -532,7 +529,7 @@ $$('.bodies .opt').forEach(o=>{const s=o.querySelector('span');
 function figs(){const sx=radio('sexo')||'f';
   $$('.fig').forEach(e=>{const t=e.dataset.fig,key=sx+t; if(e.dataset.k===key) return; e.dataset.k=key;
     const im=new Image(); im.alt=''; im.onload=()=>{e.innerHTML='';e.appendChild(im)}; im.onerror=()=>{e.innerHTML=fig(sx,t)};
-    e.innerHTML=fig(sx,t); im.src=`img/biotipo/${sx}-${t}.webp`;});}
+    e.innerHTML=fig(sx,t); im.src=`img/biotipo/${sx}-${t}-recorte.webp`;});}
 
 const steps=$$('.step'); let cur=0; const N=6;
 function show(){
