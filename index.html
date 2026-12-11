@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biotipo Fit</title>
-<meta name="claude:search" content="Site de saúde em português com calculadoras grátis de IMC, gasto calórico, ingestão de água e peso ideal, mais um quiz que monta um treino personalizado para casa ou academia. Visual em coral e tinta escura, com régua de IMC, formulário em etapas e vitrine de produtos recomendados.">
+<meta name="claude:search" content="Site de saúde em português com calculadoras grátis de IMC, gasto calórico, ingestão de água e peso ideal, mais um quiz que monta um treino personalizado para casa ou academia. Visual em verde-limão e preto, com régua de IMC, formulário em etapas e vitrine de produtos recomendados.">
 <meta name="description" content="Calculadoras grátis de IMC, gasto calórico, água e peso ideal, e um quiz que monta seu treino para casa ou academia.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0e110d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fffaf6,#121417);--card:light-dark(#ffffff,#1c2026);--ink:light-dark(#17181c,#f2efe9);--mute:light-dark(#5b5d66,#a9adb6);
---line:light-dark(#eadfd6,#2c3139);--brand:#ff5a36;--brand-ink:#1a0f0b;--deep:light-dark(#13212e,#0b141c);--sun:#ffd23f;--ok:#1f9d6b}
+--bg:light-dark(#f7f8f5,#121417);--card:light-dark(#ffffff,#1c2026);--ink:light-dark(#17181c,#f2efe9);--mute:light-dark(#5b5d66,#a9adb6);
+--line:light-dark(#e2e5de,#2c3139);--brand:#8fdc1e;--brand-ink:#0e110d;--brand-text:light-dark(#3a7d0f,#8fdc1e);--deep:light-dark(#13212e,#0b141c);--sun:#ffd23f;--ok:#1f9d6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -23,12 +27,12 @@ h2{font-size:clamp(28px,3.8vw,40px);font-weight:800}
 h3{font-size:20px;font-weight:600}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink)}
+header{position:sticky;top:0;z-index:5;background:#0e110d;color:#fff}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
-.logo{font:800 20px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto;padding:8px 0}.logo img{display:block;height:40px;width:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
-nav a:hover,nav a:focus-visible{background:#ffffff40}
+nav a:hover,nav a:focus-visible{background:#ffffff26}
 .hero{background:var(--brand);color:var(--brand-ink);padding:36px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
 .hero p.lead{font-size:18px;max-width:34em}
@@ -83,14 +87,14 @@ section{padding:72px 0}
 .opt input{position:absolute;opacity:0}
 .opt span{display:block;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
 .opt span small{display:block;font-weight:400;color:#c5cbd3;margin-top:2px}
-.opt input:checked+span{border-color:var(--brand);background:#ff5a3626}
+.opt input:checked+span{border-color:var(--brand);background:#8fdc1e33}
 .quiz input[type=number],.quiz select{background:#ffffff10;color:#fff;border-color:#ffffff30}
 .quiz label.f{color:#c5cbd3}
 .qnav{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
 .err{color:var(--sun);font-weight:600;min-height:1.5em}
 .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
 .day{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:18px}
-.day h4{font:600 17px Sora,sans-serif;margin:0 0 10px;color:var(--brand)}
+.day h4{font:600 17px Sora,sans-serif;margin:0 0 10px;color:var(--brand-text)}
 .day ol{margin:0;padding-left:20px}
 .day li{margin:6px 0}
 .day li small{display:block;color:#c5cbd3}
@@ -114,7 +118,7 @@ footer b{color:#fff}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#topo">Biotipo Fit</a>
+  <a class="logo" href="#topo"><img src="img/logo-horizontal-escuro.svg" alt="Biotipo Fit" width="157" height="40"></a>
   <nav><a href="#calculadoras">Calculadoras</a><a href="#quiz-treino">Quiz de treino</a><a href="#recomendados">Recomendados</a></nav>
 </div></header>
 
