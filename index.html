@@ -109,7 +109,15 @@ section{padding:72px 0}
 .fig{display:grid;place-items:end center;aspect-ratio:8/15;width:100%;margin:0 0 12px;background:#ffffff08;overflow:hidden}
 .fig img{width:100%;height:100%;object-fit:cover;object-position:center}
 .fig svg{height:88%;width:auto;display:block}
-.bodies{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bodies{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1000px}
+.bodies .opt span{--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease,border-color .25s;box-shadow:0 10px 24px #0006}
+.bodies .opt:hover span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);box-shadow:0 22px 40px #000a}
+.bodies .opt input:checked+span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.03);box-shadow:0 0 0 2px var(--lime),0 0 34px #8fdc1e66,0 24px 44px #000a}
+.bodies .fig img{transition:transform .4s ease}
+.bodies .opt:hover .fig img,.bodies .opt input:checked+span .fig img{transform:scale(1.05)}
+.bodies .opt:not(:has(input:checked)) .fig img{filter:saturate(.85) brightness(.9)}
+.bodies:not(:has(input:checked)) .fig img{filter:none}
+@media(prefers-reduced-motion:reduce){.bodies .opt span,.bodies .opt:hover span,.bodies .opt input:checked+span{transform:none}}
 @media(max-width:600px){.bodies{gap:8px}.bodies .opt span{font-size:14px}.bodies small{font-size:12px}}
 .fig svg{height:100%;width:auto;display:block;margin:auto}
 .fig .b{fill:#5d7a45;transition:fill .2s}.fig .l{stroke:#5d7a45;transition:stroke .2s}
@@ -516,6 +524,11 @@ function fig(sexo,t){
 }
 /* Fotos: coloque img/biotipo/m-ecto.webp ... f-endo.webp (m = masculino, f = feminino).
    Se a foto nao existir, aparece a silhueta desenhada. */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('.bodies .opt').forEach(o=>{const s=o.querySelector('span');
+  o.addEventListener('pointermove',e=>{if(calm||e.pointerType!=='mouse')return;const b=o.getBoundingClientRect();
+    s.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*12+'deg');s.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*10+'deg');});
+  o.addEventListener('pointerleave',()=>{s.style.setProperty('--rx','0deg');s.style.setProperty('--ry','0deg');});});
 function figs(){const sx=radio('sexo')||'f';
   $$('.fig').forEach(e=>{const t=e.dataset.fig,key=sx+t; if(e.dataset.k===key) return; e.dataset.k=key;
     const im=new Image(); im.alt=''; im.onload=()=>{e.innerHTML='';e.appendChild(im)}; im.onerror=()=>{e.innerHTML=fig(sx,t)};
