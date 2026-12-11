@@ -292,12 +292,13 @@ footer img{height:32px;margin-bottom:10px}
     </div>
 
     <div class="step" data-s="4">
-      <h3>Qual é seu principal objetivo?</h3>
+      <h3>Quais são seus objetivos?</h3>
+      <p class="note" style="color:var(--onm)">Pode marcar mais de um.</p>
       <div class="opts">
-        <label class="opt"><input type="radio" name="obj" value="perder-gordura"><span>Reduzir gordura<small>Com treino e hábitos</small></span></label>
-        <label class="opt"><input type="radio" name="obj" value="ganhar-massa"><span>Ganhar massa muscular</span></label>
-        <label class="opt"><input type="radio" name="obj" value="condicionamento"><span>Melhorar o fôlego<small>Condicionamento físico</small></span></label>
-        <label class="opt"><input type="radio" name="obj" value="saude"><span>Saúde e disposição</span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="perder-gordura"><span>Reduzir gordura<small>Com treino e hábitos</small></span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="ganhar-massa"><span>Ganhar massa muscular</span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="condicionamento"><span>Melhorar o fôlego<small>Condicionamento físico</small></span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="saude"><span>Saúde e disposição</span></label>
       </div>
     </div>
 
@@ -506,7 +507,7 @@ function check(){
   if(cur===0){ if(!radio('sexo')) return 'Escolha uma opção.'; const i=num(val('idade')); if(!(i>=18&&i<=90)) return 'O quiz é para maiores de 18 anos. Digite uma idade entre 18 e 90.'; }
   if(cur===1){ const p=num(val('peso')),a=num(val('altura')); if(!(p>=30&&p<=300)) return 'Digite o peso em kg, por exemplo 72.'; if(!(a>=120&&a<=230)) return 'Digite a altura em centímetros, por exemplo 170.'; }
   if(cur===2&&!radio('corpo')) return 'Escolha a opção mais próxima.';
-  if(cur===3&&!radio('obj')) return 'Escolha seu objetivo.';
+  if(cur===3&&!$$('#quiz input[name="obj"]:checked').length) return 'Escolha pelo menos um objetivo.';
   if(cur===4&&!radio('local')) return 'Escolha onde vai treinar.';
   if(cur===5&&!$$('#quiz input[name="lim"]:checked').length) return 'Marque "Nenhuma" se não tiver limitações.';
   return '';
@@ -526,11 +527,15 @@ function appBtn(txt,cls){
                :`<a class="btn ${cls}" href="#app">${txt}</a>`;
 }
 function result(){
-  const sexo=radio('sexo'),idade=num(val('idade')),peso=num(val('peso')),alt=num(val('altura')),corpo=radio('corpo'),obj=radio('obj'),local=radio('local'),dias=+val('dias'),nivel=val('nivel');
+  const sexo=radio('sexo'),idade=num(val('idade')),peso=num(val('peso')),alt=num(val('altura')),corpo=radio('corpo'),objs=$$('#quiz input[name="obj"]:checked').map(c=>c.value),local=radio('local'),dias=+val('dias'),nivel=val('nivel');
   const lims=$$('#quiz input[name="lim"]:checked').map(c=>c.value).filter(v=>v!=='nenhuma');
   const imc=imcCalc(peso,alt), f=faixa(imc);
   const fat=dias<=3?1.375:dias<=5?1.55:1.725, gasto=tmb(sexo,peso,alt,idade)*fat;
-  const alvo=obj==='perder-gordura'?gasto*0.85:obj==='ganhar-massa'?gasto*1.1:gasto;
+  const perde=objs.includes('perder-gordura'),ganha=objs.includes('ganhar-massa');
+  const alvo=perde&&ganha?gasto:perde?gasto*0.85:ganha?gasto*1.1:gasto;
+  const nomes=objs.map(o=>NOMEOBJ[o]);
+  const objTxt=nomes.length>1?nomes.slice(0,-1).join(', ')+' e '+nomes[nomes.length-1]:nomes[0];
+  const alvoTxt=perde&&ganha?'kcal/dia para reduzir gordura e ganhar músculo ao mesmo tempo':'kcal/dia para '+objTxt;
   const sem=SPLIT[dias===3&&nivel==='ava'?'3ava':dias];
   const avisos=[];
   if(lims.length) avisos.push('Você marcou uma limitação. Procure um médico ou fisioterapeuta e um profissional de educação física antes de começar, e pare se sentir dor.');
@@ -539,7 +544,7 @@ function result(){
   $('#resultado').innerHTML=`<h3>Seu perfil: <span class="hl">${bn}</span></h3>
   <p>${bt}</p>
   ${avisos.map(a=>`<div class="warn">${a}</div>`).join('')}
-  <div class="stat"><div><b>${fmt(imc)}</b><span>IMC: ${f[1].toLowerCase()}</span></div><div><b>${int(gasto)}</b><span>kcal/dia que você gasta (estimativa)</span></div><div><b>${int(alvo)}</b><span>kcal/dia para ${NOMEOBJ[obj]}</span></div></div>
+  <div class="stat"><div><b>${fmt(imc)}</b><span>IMC: ${f[1].toLowerCase()}</span></div><div><b>${int(gasto)}</b><span>kcal/dia que você gasta (estimativa)</span></div><div><b>${int(alvo)}</b><span>${alvoTxt}</span></div></div>
   <h3 style="margin-top:24px">Como seria sua semana</h3>
   <p class="note" style="color:var(--onm)">${dias} treinos por semana, ${local==='casa'?'em casa':'na academia'}, nível ${({ini:'iniciante',int:'intermediário',ava:'avançado'})[nivel]}.</p>
   <div class="week">${sem.map((n,i)=>`<div><b>Dia ${i+1}</b>${n}</div>`).join('')}</div>
