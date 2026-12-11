@@ -104,6 +104,14 @@ section{padding:72px 0}
 .opt input{position:absolute;opacity:0}
 .opt span{display:block;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
 .opt span small{display:block;font-weight:400;color:var(--onm);margin-top:2px}
+.opt.body span{text-align:center}
+.fig{display:block;height:150px;margin:4px auto 10px}
+.bodies{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.bodies{gap:8px}.bodies .opt span{padding:10px 6px;font-size:14px}.bodies small{font-size:12px}.fig{height:110px}}
+.fig svg{height:100%;width:auto;display:block;margin:auto}
+.fig .b{fill:#5d7a45;transition:fill .2s}.fig .l{stroke:#5d7a45;transition:stroke .2s}
+.opt input:checked+span .b{fill:var(--lime)}.opt input:checked+span .l{stroke:var(--lime)}
+.opt:hover .b{fill:#7fb83a}.opt:hover .l{stroke:#7fb83a}
 .opt input:checked+span{border-color:var(--lime);background:#8fdc1e1f}
 .quiz input[type=number],.quiz select{background:#ffffff10;color:#fff;border-color:#ffffff30}
 .quiz select option{color:#121512}
@@ -284,10 +292,10 @@ footer img{height:32px;margin-bottom:10px}
 
     <div class="step" data-s="3">
       <h3>Qual frase descreve melhor seu corpo?</h3>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="corpo" value="ecto"><span>Magro por natureza<small>Tenho dificuldade para ganhar peso</small></span></label>
-        <label class="opt"><input type="radio" name="corpo" value="meso"><span>Atlético<small>Ganho músculo com certa facilidade</small></span></label>
-        <label class="opt"><input type="radio" name="corpo" value="endo"><span>Mais cheinho<small>Ganho gordura com facilidade</small></span></label>
+      <div class="opts bodies">
+        <label class="opt body"><input type="radio" name="corpo" value="ecto"><span><i class="fig" data-fig="ecto"></i>Magro por natureza<small>Tenho dificuldade para ganhar peso</small></span></label>
+        <label class="opt body"><input type="radio" name="corpo" value="meso"><span><i class="fig" data-fig="meso"></i>Atlético<small>Ganho músculo com certa facilidade</small></span></label>
+        <label class="opt body"><input type="radio" name="corpo" value="endo"><span><i class="fig" data-fig="endo"></i>Mais cheinho<small>Ganho gordura com facilidade</small></span></label>
       </div>
     </div>
 
@@ -492,8 +500,22 @@ const BIO={
 const NOMEOBJ={'perder-gordura':'reduzir gordura','ganhar-massa':'ganhar massa muscular','condicionamento':'melhorar o condicionamento','saude':'saúde e disposição'};
 const FAKE=['Agachamento ████████','Remada ██████ ███','Supino ████ ███████','Ponte ██ ███████','Prancha ████','Afundo ██████████'];
 
+/* Silhuetas ilustrativas (SVG próprio) */
+const SH={ecto:{s:21,w:13,h:16,l:7,a:6},meso:{s:30,w:17,h:19,l:10,a:9},endo:{s:29,w:27,h:27,l:13,a:11}};
+function fig(sexo,t){
+  const k=SH[t],f=sexo==='f',c=60;
+  const s=k.s-(f?4:0),w=k.w-(f?2:0),hp=k.h+(f?5:0),l=k.l,a=k.a-(f?1:0);
+  const torso=`M${c-9},40 L${c-s+5},46 Q${c-s},47 ${c-s},55 C${c-s},72 ${c-w},80 ${c-w},96 C${c-w},106 ${c-hp},112 ${c-hp},124 L${c-hp},132 L${c+hp},132 L${c+hp},124 C${c+hp},112 ${c+w},106 ${c+w},96 C${c+w},80 ${c+s},72 ${c+s},55 Q${c+s},47 ${c+s-5},46 L${c+9},40 Z`;
+  const leg=d=>{const ox=c+d*hp,ix=c+d*2,fx=c+d*(hp/2+3);return `M${ox},128 C${ox+d*1},160 ${fx+d*l/2},182 ${fx+d*l/2-d*1},212 L${fx-d*l/2},212 C${fx-d*l/2},185 ${ix+d*1},158 ${ix},128 Z`};
+  const arm=d=>`M${c+d*(s-a/2)},54 Q${c+d*(s+a/2+3)},90 ${c+d*(s+a/2+1)},${f?122:126}`;
+  const hair=f?`<path class="b" d="M${c-14},22 Q${c-15},4 ${c},5 Q${c+15},4 ${c+14},22 Q${c+16},40 ${c+8},44 L${c-8},44 Q${c-16},40 ${c-14},22 Z" opacity=".55"/>`:'';
+  return `<svg viewBox="0 0 120 220" aria-hidden="true">${hair}<circle class="b" cx="${c}" cy="22" r="13"/><rect class="b" x="${c-5}" y="32" width="10" height="12" rx="3"/><path class="b" d="${torso}"/><path class="b" d="${leg(-1)}"/><path class="b" d="${leg(1)}"/><path class="l" d="${arm(-1)}" fill="none" stroke-width="${a}" stroke-linecap="round"/><path class="l" d="${arm(1)}" fill="none" stroke-width="${a}" stroke-linecap="round"/></svg>`;
+}
+function figs(){const sx=radio('sexo')||'f'; $$('.fig').forEach(e=>e.innerHTML=fig(sx,e.dataset.fig));}
+
 const steps=$$('.step'); let cur=0; const N=6;
 function show(){
+  if(cur===2) figs();
   steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
   $('#qProg').style.width=(Math.min(cur,N)/N*100)+'%';
   $('#qBack').style.visibility=cur===0?'hidden':'visible';
