@@ -100,14 +100,18 @@ section{padding:72px 0}
 .step{display:none}.step.on{display:block}
 .step h3{font-size:24px;margin-bottom:16px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
-.opt{position:relative;display:block;cursor:pointer}
+.opt{position:relative;display:flex;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.opts{grid-auto-rows:1fr}.opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.opts.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.g2 .opt span,.opts.g3 .opt span{padding:12px;font-size:15px}}
+.opt>span{flex:1;display:flex;flex-direction:column;justify-content:center}
+.btn{user-select:none;-webkit-tap-highlight-color:transparent}
 .opt input{position:absolute;opacity:0}
-.opt span{display:block;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
 .opt span small{display:block;font-weight:400;color:var(--onm);margin-top:2px}
 .bodies{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1000px;padding-top:44px}
 .bodies .opt{display:flex;position:relative}
 .bodies .opt:hover,.bodies .opt:has(input:checked){z-index:2}
-.bodies .opt span{--rx:0deg;--ry:0deg;flex:1;display:flex;flex-direction:column;text-align:center;padding:0 0 14px;overflow:visible;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s;box-shadow:0 10px 24px #0006}
+.bodies .opt span{--rx:0deg;--ry:0deg;flex:1;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:0 0 14px;overflow:visible;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease,border-color .3s;box-shadow:0 10px 24px #0006}
 .bodies .opt span small{padding:0 10px}
 .bodies .opt:hover span{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);box-shadow:0 22px 40px #000a}
 .bodies .opt input:checked+span{box-shadow:0 0 0 2px var(--lime),0 0 34px #8fdc1e55,0 24px 44px #000a}
@@ -310,11 +314,11 @@ footer img{height:32px;margin-bottom:10px}
     <div class="step" data-s="4">
       <h3>Quais são seus objetivos?</h3>
       <p class="note" style="color:var(--onm)">Pode marcar mais de um.</p>
-      <div class="opts">
+      <div class="opts g2">
         <label class="opt"><input type="checkbox" name="obj" value="perder-gordura"><span>Reduzir gordura<small>Com treino e hábitos</small></span></label>
-        <label class="opt"><input type="checkbox" name="obj" value="ganhar-massa"><span>Ganhar massa muscular</span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="ganhar-massa"><span>Ganhar massa muscular<small>Mais força e músculos</small></span></label>
         <label class="opt"><input type="checkbox" name="obj" value="condicionamento"><span>Melhorar o fôlego<small>Condicionamento físico</small></span></label>
-        <label class="opt"><input type="checkbox" name="obj" value="saude"><span>Saúde e disposição</span></label>
+        <label class="opt"><input type="checkbox" name="obj" value="saude"><span>Saúde e disposição<small>Mais energia no dia a dia</small></span></label>
       </div>
     </div>
 
@@ -322,7 +326,7 @@ footer img{height:32px;margin-bottom:10px}
       <h3>Onde e quanto você quer treinar?</h3>
       <div class="opts">
         <label class="opt"><input type="radio" name="local" value="casa"><span>Em casa<small>Peso do corpo e acessórios simples</small></span></label>
-        <label class="opt"><input type="radio" name="local" value="academia"><span>Na academia</span></label>
+        <label class="opt"><input type="radio" name="local" value="academia"><span>Na academia<small>Máquinas, pesos livres e cabos</small></span></label>
       </div>
       <div class="row">
         <div><label class="f" for="zDias">Dias por semana</label><select id="zDias" name="dias"><option value="2">2 dias</option><option value="3" selected>3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option><option value="6">6 dias</option></select></div>
@@ -333,7 +337,7 @@ footer img{height:32px;margin-bottom:10px}
     <div class="step" data-s="6">
       <h3>Você tem alguma limitação?</h3>
       <p class="note" style="color:var(--onm)">Marque todas que se aplicam.</p>
-      <div class="opts">
+      <div class="opts g3">
         <label class="opt"><input type="checkbox" name="lim" value="nenhuma"><span>Nenhuma</span></label>
         <label class="opt"><input type="checkbox" name="lim" value="joelho"><span>Dor ou lesão no joelho</span></label>
         <label class="opt"><input type="checkbox" name="lim" value="coluna"><span>Dor na coluna ou lombar</span></label>
