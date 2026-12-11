@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpo em Conta</title>
+<meta name="claude:search" content="Site de saúde em português com calculadoras grátis de IMC, gasto calórico, ingestão de água e peso ideal, mais um quiz que monta um treino personalizado para casa ou academia. Visual em coral e tinta escura, com régua de IMC, formulário em etapas e vitrine de produtos recomendados.">
+<meta name="description" content="Calculadoras grátis de IMC, gasto calórico, água e peso ideal, e um quiz que monta seu treino para casa ou academia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf6,#121417);--card:light-dark(#ffffff,#1c2026);--ink:light-dark(#17181c,#f2efe9);--mute:light-dark(#5b5d66,#a9adb6);
+--line:light-dark(#eadfd6,#2c3139);--brand:#ff5a36;--brand-ink:#1a0f0b;--deep:light-dark(#13212e,#0b141c);--sun:#ffd23f;--ok:#1f9d6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--brand-ink)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 20px Sora,sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:#ffffff40}
+.hero{background:var(--brand);color:var(--brand-ink);padding:36px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero p.lead{font-size:18px;max-width:34em}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.dark{background:var(--brand-ink);color:#fff}
+.btn.light{background:#fff;color:var(--brand-ink)}
+.btn.brand{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt input:focus-visible+span,.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 20px 50px #0000002a}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--mute)}
+input[type=number],select{width:100%;min-height:48px;font:500 17px Inter,sans-serif;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:14px}
+.big{font:800 clamp(44px,8vw,68px)/1 Sora,sans-serif}
+.res{margin-top:18px}
+.res .cls{font-weight:600;font-size:18px}
+.scale{position:relative;margin:26px 0 8px}
+.bar{display:flex;height:16px;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.pin{position:absolute;top:-12px;width:4px;height:40px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .4s}
+.pin::after{content:"";position:absolute;top:-6px;left:-5px;border:7px solid transparent;border-top-color:var(--ink)}
+.note{font-size:14px;color:var(--mute)}
+section{padding:72px 0}
+.intro{max-width:40em;color:var(--mute);font-size:17px;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc .out{background:var(--deep);color:#f4f1ea;border-radius:22px;padding:28px;min-height:100%}
+.calc .out .note{color:#c5cbd3}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0}
+.stat div b{display:block;font:800 34px/1.1 Sora,sans-serif}
+.stat div span{font-size:14px;color:#c5cbd3}
+.hbars{display:grid;gap:10px;margin-top:16px}
+.hbars .r{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:14px}
+.hbars .r i{display:block;height:12px;border-radius:999px;background:var(--brand)}
+.hbars .r i.alt{background:var(--sun)}
+.hbars .r b{text-align:right}
+.quizband{background:var(--deep);color:#f4f1ea}
+.quizband .intro{color:#c5cbd3}
+.quiz{max-width:760px}
+.prog{height:8px;background:#ffffff22;border-radius:999px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.step{display:none}.step.on{display:block}
+.step h3{font-size:24px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #ffffff30;background:#ffffff0d;font-weight:600}
+.opt span small{display:block;font-weight:400;color:#c5cbd3;margin-top:2px}
+.opt input:checked+span{border-color:var(--brand);background:#ff5a3626}
+.quiz input[type=number],.quiz select{background:#ffffff10;color:#fff;border-color:#ffffff30}
+.quiz label.f{color:#c5cbd3}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:10px}
+.err{color:var(--sun);font-weight:600;min-height:1.5em}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.day{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:18px}
+.day h4{font:600 17px Sora,sans-serif;margin:0 0 10px;color:var(--brand)}
+.day ol{margin:0;padding-left:20px}
+.day li{margin:6px 0}
+.day li small{display:block;color:#c5cbd3}
+.warn{background:var(--sun);color:#1a1606;border-radius:14px;padding:14px 18px;font-weight:500;margin:16px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.prod{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink)}
+.prod .pic{aspect-ratio:16/10;background:var(--brand);display:grid;place-items:center;color:var(--brand-ink);font:800 22px Sora,sans-serif;padding:16px;text-align:center}
+.prod .pic img{width:100%;height:100%;object-fit:cover}
+.prod .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .cat{font-size:13px;color:var(--mute)}
+.prod .tag{display:inline-block;background:var(--sun);color:#1a1606;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px}
+.prod p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.prod .btn{margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.about div{border-top:4px solid var(--brand);padding-top:14px}
+footer{background:var(--deep);color:#c5cbd3;padding:36px 0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:600px){header{position:static}nav a{padding:8px 10px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#topo">Corpo em Conta</a>
+  <nav><a href="#calculadoras">Calculadoras</a><a href="#quiz-treino">Quiz de treino</a><a href="#recomendados">Recomendados</a></nav>
+</div></header>
+
+<div class="hero" id="topo"><div class="wrap">
+  <div>
+    <h1>Descubra seus números e monte um treino feito para você</h1>
+    <p class="lead">Calculadoras grátis de IMC, gasto calórico, água e peso ideal. Depois, responda 6 perguntas e receba um treino para casa ou academia.</p>
+    <div class="btns"><a class="btn dark" href="#quiz-treino">Fazer o quiz de treino</a><a class="btn ghost" href="#calculadoras">Ver calculadoras</a></div>
+    <p class="note" style="color:#3b1d14;margin-top:18px">Grátis, sem cadastro. As contas são feitas no seu aparelho.</p>
+  </div>
+  <div class="panel" aria-label="Calculadora rápida de IMC">
+    <h3>IMC rápido</h3>
+    <div class="row">
+      <div><label class="f" for="qPeso">Peso (kg)</label><input id="qPeso" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="72"></div>
+      <div><label class="f" for="qAlt">Altura (cm)</label><input id="qAlt" type="number" inputmode="numeric" min="100" max="230" value="170"></div>
+    </div>
+    <div class="res"><span class="big" id="qImc">24,9</span> <span class="cls" id="qCls"></span></div>
+    <div class="scale"><div class="bar" id="qBar"></div><div class="pin" id="qPin"></div><div class="ticks"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div></div>
+    <p class="note">O IMC é uma referência geral e não mede gordura, músculo ou saúde sozinho.</p>
+  </div>
+</div></div>
+
+<section id="calculadoras"><div class="wrap">
+  <h2>Calculadoras de saúde</h2>
+  <p class="intro">Estimativas usadas por profissionais como ponto de partida. Use para se orientar e confirme com um nutricionista ou médico.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="imc" id="t-imc">IMC</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="kcal" id="t-kcal">Gasto calórico</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="agua" id="t-agua">Água por dia</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="ideal" id="t-ideal">Peso ideal</button>
+  </div>
+
+  <div class="calc" data-p="imc">
+    <div>
+      <div class="row">
+        <div><label class="f" for="iPeso">Peso (kg)</label><input id="iPeso" type="number" inputmode="decimal" min="25" max="300" step="0.1" value="72"></div>
+        <div><label class="f" for="iAlt">Altura (cm)</label><input id="iAlt" type="number" inputmode="numeric" min="100" max="230" value="170"></div>
+      </div>
+      <p class="note">Fórmula: peso ÷ (altura em metros)². Faixas da Organização Mundial da Saúde para adultos. Não vale para crianças, gestantes e atletas com muita massa muscular.</p>
+    </div>
+    <div class="out" id="oImc"></div>
+  </div>
+
+  <div class="calc" data-p="kcal" hidden>
+    <div>
+      <div class="row">
+        <div><label class="f" for="kSexo">Sexo</label><select id="kSexo"><option value="f">Feminino</option><option value="m">Masculino</option></select></div>
+        <div><label class="f" for="kIdade">Idade</label><input id="kIdade" type="number" min="14" max="90" value="30"></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="kPeso">Peso (kg)</label><input id="kPeso" type="number" step="0.1" min="25" max="300" value="72"></div>
+        <div><label class="f" for="kAlt">Altura (cm)</label><input id="kAlt" type="number" min="100" max="230" value="170"></div>
+      </div>
+      <label class="f" for="kAtiv">Nível de atividade</label>
+      <select id="kAtiv">
+        <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+        <option value="1.375" selected>Leve (1 a 3 dias por semana)</option>
+        <option value="1.55">Moderado (3 a 5 dias por semana)</option>
+        <option value="1.725">Intenso (6 a 7 dias por semana)</option>
+        <option value="1.9">Muito intenso (treino pesado e trabalho físico)</option>
+      </select>
+      <p class="note">Taxa metabólica basal pela fórmula de Mifflin-St Jeor, multiplicada pelo nível de atividade.</p>
+    </div>
+    <div class="out" id="oKcal"></div>
+  </div>
+
+  <div class="calc" data-p="agua" hidden>
+    <div>
+      <div class="row">
+        <div><label class="f" for="aPeso">Peso (kg)</label><input id="aPeso" type="number" step="0.1" min="25" max="300" value="72"></div>
+        <div><label class="f" for="aExer">Minutos de exercício no dia</label><input id="aExer" type="number" min="0" max="300" value="30"></div>
+      </div>
+      <label class="f" for="aClima">Clima</label>
+      <select id="aClima"><option value="0">Ameno</option><option value="350" selected>Quente</option><option value="600">Muito quente ou úmido</option></select>
+      <p class="note">Referência de 35 ml por kg, mais cerca de 350 ml a cada 30 minutos de exercício. Quem tem problema renal ou cardíaco deve seguir a orientação do médico.</p>
+    </div>
+    <div class="out" id="oAgua"></div>
+  </div>
+
+  <div class="calc" data-p="ideal" hidden>
+    <div>
+      <div class="row">
+        <div><label class="f" for="pSexo">Sexo</label><select id="pSexo"><option value="f">Feminino</option><option value="m">Masculino</option></select></div>
+        <div><label class="f" for="pAlt">Altura (cm)</label><input id="pAlt" type="number" min="100" max="230" value="170"></div>
+      </div>
+      <p class="note">Mostramos a faixa de peso saudável pelo IMC (18,5 a 24,9) e duas fórmulas clássicas. Não existe um único peso ideal: composição corporal, idade e histórico contam.</p>
+    </div>
+    <div class="out" id="oIdeal"></div>
+  </div>
+</div></section>
+
+<section id="quiz-treino" class="quizband"><div class="wrap">
+  <h2>Quiz: seu treino personalizado</h2>
+  <p class="intro">Responda 6 perguntas rápidas. No fim você recebe um plano semanal com exercícios, séries e descanso, e dicas de equipamento.</p>
+  <form class="quiz" id="quiz" novalidate>
+    <div class="prog"><i id="qProg"></i></div>
+
+    <div class="step on" data-s="1">
+      <h3>Sobre você</h3>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="sexo" value="f"><span>Feminino</span></label>
+        <label class="opt"><input type="radio" name="sexo" value="m"><span>Masculino</span></label>
+      </div>
+      <div class="row"><div><label class="f" for="zIdade">Idade</label><input id="zIdade" name="idade" type="number" min="14" max="90" placeholder="Ex.: 30"></div></div>
+    </div>
+
+    <div class="step" data-s="2">
+      <h3>Peso e altura</h3>
+      <div class="row">
+        <div><label class="f" for="zPeso">Peso (kg)</label><input id="zPeso" name="peso" type="number" step="0.1" min="25" max="300" placeholder="Ex.: 72"></div>
+        <div><label class="f" for="zAlt">Altura (cm)</label><input id="zAlt" name="altura" type="number" min="100" max="230" placeholder="Ex.: 170"></div>
+      </div>
+    </div>
+
+    <div class="step" data-s="3">
+      <h3>Qual frase descreve melhor seu corpo?</h3>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="corpo" value="ecto"><span>Magro por natureza<small>Tenho dificuldade para ganhar peso</small></span></label>
+        <label class="opt"><input type="radio" name="corpo" value="meso"><span>Atlético<small>Ganho músculo com certa facilidade</small></span></label>
+        <label class="opt"><input type="radio" name="corpo" value="endo"><span>Mais cheinho<small>Ganho gordura com facilidade</small></span></label>
+      </div>
+    </div>
+
+    <div class="step" data-s="4">
+      <h3>Qual é seu principal objetivo?</h3>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="obj" value="perder-gordura"><span>Reduzir gordura<small>Com treino e hábitos</small></span></label>
+        <label class="opt"><input type="radio" name="obj" value="ganhar-massa"><span>Ganhar massa muscular</span></label>
+        <label class="opt"><input type="radio" name="obj" value="condicionamento"><span>Melhorar o fôlego<small>Condicionamento físico</small></span></label>
+        <label class="opt"><input type="radio" name="obj" value="saude"><span>Saúde e disposição</span></label>
+      </div>
+    </div>
+
+    <div class="step" data-s="5">
+      <h3>Onde e quanto você vai treinar?</h3>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="local" value="casa"><span>Em casa<small>Peso do corpo e acessórios simples</small></span></label>
+        <label class="opt"><input type="radio" name="local" value="academia"><span>Na academia</span></label>
+      </div>
+      <div class="row">
+        <div><label class="f" for="zDias">Dias por semana</label><select id="zDias" name="dias"><option value="2">2 dias</option><option value="3" selected>3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option><option value="6">6 dias</option></select></div>
+        <div><label class="f" for="zNivel">Experiência</label><select id="zNivel" name="nivel"><option value="ini">Iniciante</option><option value="int">Intermediário</option><option value="ava">Avançado</option></select></div>
+      </div>
+    </div>
+
+    <div class="step" data-s="6">
+      <h3>Você tem alguma limitação?</h3>
+      <p class="note" style="color:#c5cbd3">Marque todas que se aplicam. Vamos trocar exercícios para evitar sobrecarga.</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="lim" value="nenhuma"><span>Nenhuma</span></label>
+        <label class="opt"><input type="checkbox" name="lim" value="joelho"><span>Dor ou lesão no joelho</span></label>
+        <label class="opt"><input type="checkbox" name="lim" value="coluna"><span>Dor na coluna ou lombar</span></label>
+        <label class="opt"><input type="checkbox" name="lim" value="ombro"><span>Dor ou lesão no ombro</span></label>
+        <label class="opt"><input type="checkbox" name="lim" value="cardio"><span>Problema cardíaco ou pressão alta</span></label>
+        <label class="opt"><input type="checkbox" name="lim" value="gestante"><span>Gestante ou pós-parto recente</span></label>
+      </div>
+    </div>
+
+    <div class="step" data-s="7" id="resultado"></div>
+
+    <p class="err" id="qErr" role="alert"></p>
+    <div class="qnav" id="qNav">
+      <button type="button" class="btn ghost" id="qBack">Voltar</button>
+      <button type="submit" class="btn brand" id="qNext">Continuar</button>
+    </div>
+  </form>
+</div></section>
+
+<section id="recomendados"><div class="wrap">
+  <h2>Recomendados para treinar melhor</h2>
+  <p class="intro">Equipamentos e itens que facilitam a rotina. Alguns links são de afiliado: se você comprar por eles, podemos receber uma comissão, sem custo extra para você.</p>
+  <div class="chips" id="chips"></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section id="sobre" style="padding-top:0"><div class="wrap about">
+  <div><h3>Não substitui um profissional</h3><p>Tudo aqui é informativo. Se você tem lesão, doença, toma medicação, está gestante ou ficou muito tempo parado, converse com um médico e um profissional de educação física antes de começar.</p></div>
+  <div><h3>Resultados variam</h3><p>Cada corpo responde de um jeito. Não prometemos perda de peso nem resultados em prazo definido. Consistência, sono e alimentação fazem a maior diferença.</p></div>
+  <div><h3>Privacidade</h3><p>As contas e o quiz rodam no seu navegador. Não pedimos nome, e-mail ou telefone e não enviamos suas respostas para nenhum servidor.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Corpo em Conta</b> · Ferramentas gratuitas de saúde e treino.</p>
+  <p>Conteúdo informativo, não é diagnóstico nem prescrição. Este site contém links de afiliado. Este site não é afiliado ao Facebook nem à Meta.</p>
+</div></footer>
+
+<script src="produtos.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const num=v=>parseFloat(String(v).replace(',','.'));
+const fmt=(n,d=1)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem('cec_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('cec_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- IMC ---------- */
+const FAIXAS=[[18.5,'Abaixo do peso','#4aa3df'],[25,'Peso adequado','#1f9d6b'],[30,'Sobrepeso','#ffd23f'],[35,'Obesidade grau 1','#ff9a3c'],[40,'Obesidade grau 2','#ff5a36'],[99,'Obesidade grau 3','#c8283a']];
+const faixa=imc=>FAIXAS.find(f=>imc<f[0]);
+const barHTML=()=>{const lo=15,hi=40;let prev=lo;return FAIXAS.map(f=>{const top=Math.min(f[0],hi);const w=(top-prev)/(hi-lo)*100;prev=top;return `<i style="width:${w}%;background:${f[2]}"></i>`}).join('')};
+const imcCalc=(p,a)=>p/((a/100)**2);
+const pinPos=imc=>Math.max(0,Math.min(100,(imc-15)/25*100));
+
+$('#qBar').innerHTML=barHTML();
+function quick(){
+  const p=num($('#qPeso').value),a=num($('#qAlt').value);
+  if(!(p>20&&a>90)){ $('#qImc').textContent='–'; $('#qCls').textContent=''; return; }
+  const i=imcCalc(p,a), f=faixa(i);
+  $('#qImc').textContent=fmt(i); $('#qCls').textContent=f[1]; $('#qPin').style.left=pinPos(i)+'%';
+}
+['#qPeso','#qAlt'].forEach(s=>$(s).addEventListener('input',quick));
+
+function rImc(){
+  const p=num($('#iPeso').value),a=num($('#iAlt').value);
+  if(!(p>20&&a>90)){ $('#oImc').innerHTML='<p>Preencha peso e altura.</p>'; return; }
+  const i=imcCalc(p,a), f=faixa(i), m=(a/100)**2;
+  $('#oImc').innerHTML=`<p class="note">Seu IMC</p><div class="big">${fmt(i)}</div><p class="cls">${f[1]}</p>
+  <div class="scale"><div class="bar">${barHTML()}</div><div class="pin" style="left:${pinPos(i)}%;background:#fff"></div><div class="ticks" style="color:#c5cbd3"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div></div>
+  <p>Para a sua altura, a faixa considerada adequada vai de <b>${fmt(18.5*m)} kg</b> a <b>${fmt(24.9*m)} kg</b>.</p>
+  <p class="note">O IMC não diferencia músculo de gordura. Medida da cintura e exames ajudam a completar a avaliação.</p>`;
+}
+
+/* ---------- Gasto calórico ---------- */
+const tmb=(s,p,a,i)=>10*p+6.25*a-5*i+(s==='m'?5:-161);
+function rKcal(){
+  const s=$('#kSexo').value,i=num($('#kIdade').value),p=num($('#kPeso').value),a=num($('#kAlt').value),f=num($('#kAtiv').value);
+  if(!(i>0&&p>20&&a>90)){ $('#oKcal').innerHTML='<p>Preencha todos os campos.</p>'; return; }
+  const b=tmb(s,p,a,i), g=b*f, max=g*1.1;
+  const rows=[['Manter o peso',g,''],['Reduzir gordura (déficit leve)',g*0.85,'alt'],['Ganhar massa (superávit leve)',g*1.1,'']];
+  $('#oKcal').innerHTML=`<div class="stat"><div><b>${Math.round(b).toLocaleString('pt-BR')}</b><span>kcal/dia em repouso (TMB)</span></div><div><b>${Math.round(g).toLocaleString('pt-BR')}</b><span>kcal/dia com sua atividade</span></div></div>
+  <div class="hbars">${rows.map(r=>`<div class="r"><span>${r[0]}</span><i class="${r[2]}" style="width:${r[1]/max*100}%"></i><b>${Math.round(r[1]).toLocaleString('pt-BR')}</b></div>`).join('')}</div>
+  <p class="note" style="margin-top:16px">Estimativas. Um déficit leve, de cerca de 15%, costuma ser mais sustentável do que dietas muito restritivas. Um nutricionista ajusta isso para você.</p>`;
+}
+
+/* ---------- Água ---------- */
+function rAgua(){
+  const p=num($('#aPeso').value),e=num($('#aExer').value)||0,c=num($('#aClima').value);
+  if(!(p>20)){ $('#oAgua').innerHTML='<p>Preencha o peso.</p>'; return; }
+  const base=p*35, ex=e/30*350, tot=base+ex+c, copos=Math.round(tot/250);
+  $('#oAgua').innerHTML=`<p class="note">Meta aproximada por dia</p><div class="big">${fmt(tot/1000)} L</div><p class="cls">cerca de ${copos} copos de 250 ml</p>
+  <div class="hbars">${[['Base pelo peso',base],['Exercício',ex],['Clima',c]].map(r=>`<div class="r"><span>${r[0]}</span><i style="width:${r[1]/tot*100}%"></i><b>${Math.round(r[1])} ml</b></div>`).join('')}</div>
+  <p class="note" style="margin-top:16px">Frutas, sopas e outras bebidas também contam. A cor clara da urina é um bom sinal de hidratação.</p>`;
+}
+
+/* ---------- Peso ideal ---------- */
+function rIdeal(){
+  const s=$('#pSexo').value,a=num($('#pAlt').value);
+  if(!(a>90)){ $('#oIdeal').innerHTML='<p>Preencha a altura.</p>'; return; }
+  const m=(a/100)**2, pol=(a/2.54)-60;
+  const devine=(s==='m'?50:45.5)+2.3*pol, robinson=(s==='m'?52:49)+(s==='m'?1.9:1.7)*pol;
+  $('#oIdeal').innerHTML=`<p class="note">Faixa saudável pelo IMC</p><div class="big">${Math.round(18.5*m)}–${Math.round(24.9*m)} kg</div>
+  <div class="stat" style="margin-top:18px"><div><b>${fmt(devine)} kg</b><span>Fórmula de Devine</span></div><div><b>${fmt(robinson)} kg</b><span>Fórmula de Robinson</span></div></div>
+  <p class="note">As fórmulas foram criadas para uso clínico e servem só como referência. O mais importante é estar dentro de uma faixa saudável e se sentir bem.</p>`;
+}
+
+const calcs={imc:rImc,kcal:rKcal,agua:rAgua,ideal:rIdeal};
+const ids=['iPeso','iAlt','kSexo','kIdade','kPeso','kAlt','kAtiv','aPeso','aExer','aClima','pSexo','pAlt','qPeso','qAlt'];
+const saved=store.get('inputs')||{};
+ids.forEach(id=>{const el=document.getElementById(id); if(saved[id]!=null) el.value=saved[id];
+  el.addEventListener('input',()=>{saved[id]=el.value; store.set('inputs',saved); Object.values(calcs).forEach(f=>f());});});
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  $$('.calc').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t);
+}));
+quick(); Object.values(calcs).forEach(f=>f());
+
+/* ---------- Quiz ---------- */
+const LIB={
+ agach:[{n:'Agachamento com peso do corpo',l:'casa',x:['joelho']},{n:'Agachamento goblet com halter',l:'academia',x:['joelho']},{n:'Leg press (amplitude confortável)',l:'academia',x:['joelho']},{n:'Agachamento até sentar na cadeira',l:'ambos',x:[]}],
+ hinge:[{n:'Levantamento terra romeno com halteres',l:'academia',x:['coluna','gestante']},{n:'Bom dia com mochila leve',l:'casa',x:['coluna','gestante']},{n:'Ponte de glúteo',l:'ambos',x:[]}],
+ unil:[{n:'Afundo alternado',l:'ambos',x:['joelho']},{n:'Subida no degrau baixo',l:'ambos',x:['joelho']},{n:'Abdução de quadril deitado de lado',l:'ambos',x:[]}],
+ flexora:[{n:'Mesa flexora',l:'academia',x:[]},{n:'Ponte de glúteo com uma perna',l:'casa',x:[]}],
+ pant:[{n:'Elevação de panturrilha em pé',l:'ambos',x:[]}],
+ empH:[{n:'Supino reto com halteres',l:'academia',x:['ombro']},{n:'Flexão de braço (pode apoiar os joelhos)',l:'casa',x:['ombro','gestante']},{n:'Supino na máquina com pegada neutra',l:'academia',x:[]},{n:'Flexão inclinada na parede ou na bancada',l:'casa',x:[]}],
+ empI:[{n:'Supino inclinado com halteres',l:'academia',x:['ombro']},{n:'Flexão com pés no chão e mãos no sofá',l:'casa',x:['ombro','gestante']},{n:'Crucifixo na máquina (carga leve)',l:'academia',x:[]},{n:'Flexão inclinada na parede',l:'casa',x:[]}],
+ empV:[{n:'Desenvolvimento com halteres',l:'academia',x:['ombro']},{n:'Flexão pike (quadril alto)',l:'casa',x:['ombro','cardio','gestante']},{n:'Rotação externa de ombro com elástico',l:'ambos',x:[]}],
+ lat:[{n:'Elevação lateral com halteres leves',l:'ambos',x:['ombro']},{n:'Crucifixo invertido com peso leve',l:'ambos',x:[]}],
+ puxH:[{n:'Remada baixa na polia',l:'academia',x:[]},{n:'Remada curvada com mochila ou galão',l:'casa',x:['coluna','gestante']},{n:'Remada unilateral apoiada na cadeira',l:'ambos',x:[]}],
+ puxV:[{n:'Puxada na frente (pulley)',l:'academia',x:[]},{n:'Puxada com elástico preso no alto da porta',l:'casa',x:[]}],
+ tri:[{n:'Mergulho no banco ou cadeira',l:'casa',x:['ombro']},{n:'Tríceps na polia',l:'academia',x:[]},{n:'Tríceps francês com halter leve',l:'ambos',x:[]}],
+ bi:[{n:'Rosca direta com halteres (ou galões de água)',l:'ambos',x:[]}],
+ core:[{n:'Prancha',l:'ambos',x:['coluna','gestante','cardio']},{n:'Dead bug (inseto morto)',l:'ambos',x:['gestante']},{n:'Perdigueiro (bird dog)',l:'ambos',x:[]}]
+};
+const T={
+ A:['Corpo todo A',['agach','empH','puxH','hinge','core']],
+ B:['Corpo todo B',['unil','empV','puxV','ponte','core']],
+ C:['Corpo todo C',['agach','empI','puxV','flexora','core']],
+ U:['Parte de cima',['empH','puxH','empV','puxV','tri','bi']],
+ L:['Pernas e core',['agach','hinge','unil','pant','core']],
+ P:['Empurrar (peito, ombro, tríceps)',['empH','empI','lat','tri']],
+ Pu:['Puxar (costas, bíceps)',['puxV','puxH','lat','bi','core']],
+ Le:['Pernas',['agach','hinge','unil','flexora','pant']]
+};
+LIB.ponte=[{n:'Ponte de glúteo com pausa no alto',l:'ambos',x:[]}];
+function split(d,nivel){
+  if(d==2) return ['A','B'];
+  if(d==3) return nivel==='ava'?['P','Pu','Le']:['A','B','C'];
+  if(d==4) return ['U','L','U','L'];
+  if(d==5) return ['P','Pu','Le','U','L'];
+  return ['P','Pu','Le','P','Pu','Le'];
+}
+function pick(slot,local,lims,v){
+  const ok=LIB[slot].filter(e=>e.l===local||e.l==='ambos');
+  const safe=ok.filter(e=>!e.x.some(x=>lims.includes(x)));
+  return safe.length?safe[v%safe.length].n:ok[ok.length-1].n;
+}
+const DOSE={
+ 'perder-gordura':{r:'12 a 15 repetições',d:'45 a 60 s de descanso',c:'Depois do treino, 20 a 30 minutos de caminhada rápida ou bicicleta em ritmo moderado.'},
+ 'ganhar-massa':{r:'8 a 12 repetições',d:'60 a 90 s de descanso',c:'Aqueça com 5 a 10 minutos de caminhada leve. Coma proteína ao longo do dia e durma bem.'},
+ 'condicionamento':{r:'faça em circuito: 40 s de exercício e 20 s de pausa',d:'1 a 2 min entre as voltas',c:'Nos dias livres, 20 minutos de caminhada alternando ritmo rápido e leve.'},
+ 'saude':{r:'10 a 12 repetições',d:'60 s de descanso',c:'Tente somar 150 minutos de caminhada ou atividade leve por semana.'}
+};
+const NOMEOBJ={'perder-gordura':'reduzir gordura','ganhar-massa':'ganhar massa muscular','condicionamento':'melhorar o condicionamento','saude':'saúde e disposição'};
+
+const steps=$$('.step'); let cur=0; const N=6;
+function show(){
+  steps.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  $('#qProg').style.width=(Math.min(cur,N)/N*100)+'%';
+  $('#qBack').style.visibility=cur===0?'hidden':'visible';
+  $('#qNext').textContent=cur===N-1?'Ver meu treino':'Continuar';
+  $('#qNav').style.display=cur===N?'none':'flex';
+  $('#qErr').textContent='';
+}
+const val=n=>{const f=$('#quiz').elements[n]; return f?f.value:''};
+const radio=n=>($(`#quiz input[name="${n}"]:checked`)||{}).value;
+function check(){
+  if(cur===0){ if(!radio('sexo')) return 'Escolha uma opção.'; const i=num(val('idade')); if(!(i>=14&&i<=90)) return 'Digite uma idade entre 14 e 90 anos.'; }
+  if(cur===1){ const p=num(val('peso')),a=num(val('altura')); if(!(p>=30&&p<=300)) return 'Digite o peso em kg, por exemplo 72.'; if(!(a>=120&&a<=230)) return 'Digite a altura em centímetros, por exemplo 170.'; }
+  if(cur===2&&!radio('corpo')) return 'Escolha a opção mais próxima.';
+  if(cur===3&&!radio('obj')) return 'Escolha seu objetivo.';
+  if(cur===4&&!radio('local')) return 'Escolha onde vai treinar.';
+  if(cur===5&&!$$('#quiz input[name="lim"]:checked').length) return 'Marque "Nenhuma" se não tiver limitações.';
+  return '';
+}
+$$('#quiz input[name="lim"]').forEach(c=>c.addEventListener('change',()=>{
+  if(c.value==='nenhuma'&&c.checked) $$('#quiz input[name="lim"]').forEach(o=>{if(o!==c)o.checked=false});
+  if(c.value!=='nenhuma'&&c.checked) $('#quiz input[value="nenhuma"]').checked=false;
+}));
+$('#quiz').addEventListener('submit',e=>{
+  e.preventDefault(); const m=check(); if(m){ $('#qErr').textContent=m; return; }
+  cur++; if(cur===N) result(); show(); $('#quiz-treino').scrollIntoView();
+});
+$('#qBack').addEventListener('click',()=>{ if(cur>0){cur--; show();} });
+
+function result(){
+  const sexo=radio('sexo'),idade=num(val('idade')),peso=num(val('peso')),alt=num(val('altura')),corpo=radio('corpo'),obj=radio('obj'),local=radio('local'),dias=+val('dias'),nivel=val('nivel');
+  const lims=$$('#quiz input[name="lim"]:checked').map(c=>c.value).filter(v=>v!=='nenhuma');
+  const imc=imcCalc(peso,alt), f=faixa(imc);
+  const fat=dias<=3?1.375:dias<=5?1.55:1.725, gasto=tmb(sexo,peso,alt,idade)*fat;
+  const alvo=obj==='perder-gordura'?gasto*0.85:obj==='ganhar-massa'?gasto*1.1:gasto;
+  const series=nivel==='ini'?2:(nivel==='ava'&&obj==='ganhar-massa'?4:3);
+  const dose=DOSE[obj];
+  const leve=lims.includes('cardio')||lims.includes('gestante');
+  const seen={};
+  const plan=split(dias,nivel).map((k,i)=>{
+    const [nome,slots]=T[k], v=seen[k]=(seen[k]??-1)+1;
+    return `<div class="day"><h4>Dia ${i+1}: ${nome}${v?' (variação)':''}</h4><ol>${slots.map(s=>`<li>${esc(pick(s,local,lims,v))}</li>`).join('')}</ol></div>`;
+  }).join('');
+  const avisos=[];
+  if(lims.length) avisos.push('Você marcou uma limitação. Já trocamos os exercícios mais arriscados, mas procure um médico ou fisioterapeuta e um profissional de educação física antes de começar, e pare se sentir dor.');
+  if(leve) avisos.push('Com problema cardíaco, pressão alta ou gestação, a liberação médica vem antes de qualquer treino. Mantenha intensidade leve: você deve conseguir conversar enquanto se exercita.');
+  if(idade<18) avisos.push('Menores de 18 anos devem treinar com acompanhamento de um adulto e de um profissional.');
+  const extra=corpo==='ecto'&&obj==='ganhar-massa'?' Como você tem dificuldade para ganhar peso, comer o suficiente é tão importante quanto o treino.':corpo==='endo'&&obj==='perder-gordura'?' Caminhar mais no dia a dia, além do treino, ajuda bastante.':'';
+  $('#resultado').innerHTML=`<h3>Seu plano para ${NOMEOBJ[obj]}: ${dias} dias por semana, ${local==='casa'?'em casa':'na academia'}</h3>
+  ${avisos.map(a=>`<div class="warn">${a}</div>`).join('')}
+  <div class="stat"><div><b>${fmt(imc)}</b><span>IMC: ${f[1].toLowerCase()}</span></div><div><b>${Math.round(gasto).toLocaleString('pt-BR')}</b><span>kcal/dia gastas (estimativa)</span></div><div><b>${Math.round(alvo).toLocaleString('pt-BR')}</b><span>kcal/dia sugeridas para seu objetivo</span></div></div>
+  <p><b>Como fazer:</b> ${series} séries de cada exercício, ${dose.r}, ${dose.d}.${leve?' Use cargas leves e sem prender a respiração.':''} Termine cada série sentindo que ainda daria para fazer 2 ou 3 repetições.</p>
+  <div class="plan">${plan}</div>
+  <p><b>Complemento:</b> ${dose.c}${extra}</p>
+  <p class="note" style="color:#c5cbd3">Aqueça 5 minutos antes de começar. Aumente a carga ou as repetições aos poucos, quando ficar fácil. Este plano é geral e não substitui a avaliação de um profissional.</p>
+  <h3 style="margin-top:28px">Itens que combinam com seu treino</h3>
+  <div class="pgrid">${prods(obj,local,3)}</div>
+  <div class="btns"><button type="button" class="btn light" id="qRedo">Refazer o quiz</button><button type="button" class="btn ghost" id="qCopy">Copiar meu treino</button></div>`;
+  store.set('quiz',{obj,local});
+  $('#qRedo').addEventListener('click',()=>{cur=0; $('#quiz').reset(); show();});
+  $('#qCopy').addEventListener('click',async()=>{
+    const txt=$('#resultado').querySelector('.plan').innerText;
+    try{await navigator.clipboard.writeText(txt); $('#qCopy').textContent='Copiado';}catch(e){$('#qCopy').textContent='Não deu para copiar';}
+  });
+}
+
+/* ---------- Produtos ---------- */
+const P=Array.isArray(window.PRODUTOS)?window.PRODUTOS:[];
+function card(p){
+  const href=p.link&&p.link!=='#'?esc(p.link):'#recomendados';
+  const pic=p.imagem?`<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">`:esc(p.categoria||'Recomendado');
+  return `<article class="prod"><div class="pic">${pic}</div><div class="b">
+  <span class="cat">${esc(p.categoria)}${p.plataforma?' · '+esc(p.plataforma):''}${p.exemplo?'<span class="tag">Exemplo</span>':''}</span>
+  <h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>${p.preco?`<b>${esc(p.preco)}</b>`:''}
+  <a class="btn brand" href="${href}" target="_blank" rel="sponsored noopener">Ver oferta</a></div></article>`;
+}
+function prods(obj,local,n){
+  const score=p=>(p.tags||[]).includes(obj)*2+(p.tags||[]).includes(local)+(p.destaque?0.5:0);
+  const list=P.filter(p=>(p.tags||[]).includes(obj)||(p.tags||[]).includes(local)).sort((a,b)=>score(b)-score(a));
+  return list.slice(0,n).map(card).join('')||'<p>Em breve.</p>';
+}
+const FILT=[['todos','Todos'],['casa','Para casa'],['academia','Academia'],['perder-gordura','Reduzir gordura'],['ganhar-massa','Ganhar massa'],['condicionamento','Fôlego'],['saude','Saúde']];
+let filt='todos';
+function grid(){
+  const list=P.filter(p=>filt==='todos'||(p.tags||[]).includes(filt)).sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0));
+  $('#pgrid').innerHTML=list.map(card).join('')||'<p>Nenhum item nesta categoria ainda.</p>';
+  $('#chips').innerHTML=FILT.map(([k,t])=>`<button type="button" class="tab" aria-selected="${k===filt}" data-k="${k}">${t}</button>`).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button'); if(b){filt=b.dataset.k; grid();}});
+grid(); show();
+}
+</script>
+</body>
+</html>
